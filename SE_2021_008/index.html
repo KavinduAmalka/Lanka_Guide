@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Local Tour &amp; Travel Web Guide — discover Sri Lankan attractions near you.">
+  <meta name="theme-color" content="#0a3d3d">
+  <title>Lanka Guide | Local Tour &amp; Travel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="app-header" role="banner">
+    <div class="app-header__pattern" aria-hidden="true"></div>
+    <div class="app-header__inner">
+      <div class="app-header__brand">
+        <span class="app-header__logo" aria-hidden="true">🌴</span>
+        <div>
+          <h1 class="app-header__title">Lanka Guide</h1>
+          <p class="app-header__tagline">Discover Sri Lanka</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" role="main">
+    <!-- Home / Explore view -->
+    <section
+      id="view-home"
+      class="view view--active"
+      data-view="home"
+      aria-labelledby="home-heading"
+    >
+      <div class="view__header">
+        <h2 id="home-heading" class="view__title">Explore</h2>
+        <p class="view__subtitle">Attractions across the island</p>
+      </div>
+
+      <div id="location-status" class="location-status location-status--pending" role="status" aria-live="polite">
+        <span class="location-status__pulse" aria-hidden="true"></span>
+        <span class="location-status__icon" aria-hidden="true">📍</span>
+        <span id="location-status-text" class="location-status__text">Waiting for location…</span>
+      </div>
+
+      <div id="location-simulator-panel" class="location-simulator">
+        <label class="location-simulator__label" for="simulator-select">📍 Location Mode</label>
+        <div class="location-simulator__field">
+          <select id="simulator-select" class="location-simulator__select" aria-label="Simulate location from search query">
+            <option value="device">Device GPS (Actual Location)</option>
+            <option value="search">Search Location...</option>
+          </select>
+        </div>
+        
+        <div id="simulator-search-panel" class="simulator-search-panel" hidden>
+          <div class="simulator-search-panel__field">
+            <label class="simulator-search-panel__label" for="simulator-search-input">Type City or Landmark Name</label>
+            <div class="simulator-search-panel__input-group">
+              <input
+                type="text"
+                id="simulator-search-input"
+                class="simulator-search-panel__input"
+                placeholder="e.g. Colombo, Negombo, Kandy..."
+                maxlength="60"
+                autocomplete="off"
+              >
+              <button type="button" id="btn-search-simulator" class="btn btn--primary btn--small btn-search-simulator-apply">Set</button>
+            </div>
+          </div>
+          <span id="simulator-search-error" class="simulator-search-panel__error" hidden></span>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-form" novalidate>
+        <label class="search-form__label" for="search-input">Search</label>
+        <div class="search-form__field">
+          <span class="search-form__icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search attractions…"
+            maxlength="30"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+        </div>
+        <span id="search-error" class="search-form__error" hidden></span>
+      </form>
+
+      <div class="filter-section">
+        <p class="filter-section__label">Categories</p>
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-chip filter-chip--active" data-category="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" class="filter-chip" data-category="Nature" aria-pressed="false">
+            🌿 Nature
+          </button>
+          <button type="button" class="filter-chip" data-category="Historical" aria-pressed="false">
+            🏛️ Historical
+          </button>
+          <button type="button" class="filter-chip" data-category="Hotels" aria-pressed="false">
+            🏨 Hotels
+          </button>
+        </div>
+      </div>
+
+      <p id="results-count" class="results-count" aria-live="polite" hidden></p>
+
+      <div id="loading-state" class="loading-state" hidden aria-busy="true" aria-label="Loading attractions">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <ul id="attractions-grid" class="attractions-grid" aria-label="Attraction listings"></ul>
+
+      <div id="empty-state" class="empty-state-panel" hidden>
+        <span class="empty-state-panel__icon" aria-hidden="true">🗺️</span>
+        <p class="empty-state-panel__title">No places found</p>
+        <p class="empty-state-panel__text">Try another category or search term.</p>
+      </div>
+    </section>
+
+    <!-- Favorites view -->
+    <section
+      id="view-favorites"
+      class="view"
+      data-view="favorites"
+      aria-labelledby="favorites-heading"
+      hidden
+    >
+      <div class="view__header view__header--row">
+        <div>
+          <h2 id="favorites-heading" class="view__title">Favorites</h2>
+          <p class="view__subtitle">Your saved places</p>
+        </div>
+        <span id="favorites-count-badge" class="count-badge" hidden>0</span>
+      </div>
+      <ul id="favorites-grid" class="attractions-grid" aria-label="Favorite attractions"></ul>
+      <div id="favorites-empty" class="empty-state-panel">
+        <span class="empty-state-panel__icon" aria-hidden="true">❤️</span>
+        <p class="empty-state-panel__title">No favorites yet</p>
+        <p class="empty-state-panel__text">Tap the heart on any attraction to save it here.</p>
+      </div>
+    </section>
+
+    <!-- About view -->
+    <section
+      id="view-about"
+      class="view"
+      data-view="about"
+      aria-labelledby="about-heading"
+      hidden
+    >
+      <div class="view__header">
+        <h2 id="about-heading" class="view__title">About</h2>
+        <p class="view__subtitle">Local Tour &amp; Travel Web Guide</p>
+      </div>
+
+      <article class="about-hero">
+        <span class="about-hero__emoji" aria-hidden="true">🇱🇰</span>
+        <p class="about-hero__text">
+          Your pocket guide to Sri Lanka — distances from you, one-tap directions, and saved favorites.
+        </p>
+      </article>
+
+      <ul class="feature-list" aria-label="App features">
+        <li class="feature-list__item">
+          <span class="feature-list__icon" aria-hidden="true">📍</span>
+          <div>
+            <strong>Live distances</strong>
+            <p>See how far each attraction is using your device location.</p>
+          </div>
+        </li>
+        <li class="feature-list__item">
+          <span class="feature-list__icon" aria-hidden="true">🗺️</span>
+          <div>
+            <strong>Directions</strong>
+            <p>Open Google Maps or your native maps app instantly.</p>
+          </div>
+        </li>
+        <li class="feature-list__item">
+          <span class="feature-list__icon" aria-hidden="true">❤️</span>
+          <div>
+            <strong>Saved favorites</strong>
+            <p>Bookmark places — they stay saved after you close the browser.</p>
+          </div>
+        </li>
+      </ul>
+
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <ul class="bottom-nav__list">
+      <li class="bottom-nav__item">
+        <button
+          type="button"
+          class="bottom-nav__btn bottom-nav__btn--active"
+          data-nav="home"
+          aria-current="page"
+        >
+          <span class="bottom-nav__icon" aria-hidden="true">🏠</span>
+          <span class="bottom-nav__label">Explore</span>
+        </button>
+      </li>
+      <li class="bottom-nav__item">
+        <button type="button" class="bottom-nav__btn" data-nav="favorites">
+          <span class="bottom-nav__icon-wrap">
+            <span class="bottom-nav__icon" aria-hidden="true">❤️</span>
+            <span id="nav-favorites-badge" class="bottom-nav__badge" hidden>0</span>
+          </span>
+          <span class="bottom-nav__label">Favorites</span>
+        </button>
+      </li>
+      <li class="bottom-nav__item">
+        <button type="button" class="bottom-nav__btn" data-nav="about">
+          <span class="bottom-nav__icon" aria-hidden="true">ℹ️</span>
+          <span class="bottom-nav__label">About</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <dialog id="detail-modal" class="detail-modal" aria-labelledby="detail-modal-title">
+    <div class="detail-modal__inner">
+      <button type="button" class="detail-modal__close" id="detail-modal-close" aria-label="Close details">
+        <span aria-hidden="true">✕</span>
+      </button>
+      <div id="detail-modal-content" class="detail-modal__content"></div>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

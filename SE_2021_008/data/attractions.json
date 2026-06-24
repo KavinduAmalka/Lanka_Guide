@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "version": "1.0",
+    "region": "Sri Lanka",
+    "total": 6
+  },
+  "attractions": [
+    {
+      "id": "sigiriya-rock",
+      "name": "Sigiriya Rock Fortress",
+      "category": "Historical",
+      "image": "images/sigiriya.png",
+      "description": "Ancient rock fortress and palace ruins rising 200 metres above the central plains, famed for frescoes and the Lion Gate.",
+      "latitude": 8.043503433997554,
+      "longitude": 80.76463322166379
+    },
+    {
+      "id": "ella-nine-arch",
+      "name": "Nine Arch Bridge, Ella",
+      "category": "Nature",
+      "image": "images/nine_arch.png",
+      "description": "Colonial-era railway viaduct surrounded by lush tea country — a favourite sunrise walk in the hill country.",
+      "latitude": 6.878393543464075,
+      "longitude": 81.0600485970212
+    },
+    {
+      "id": "galle-fort",
+      "name": "Galle Fort",
+      "category": "Historical",
+      "image": "images/galle_fort.png",
+      "description": "UNESCO-listed Dutch colonial walled city on the southern coast with cobbled streets, ramparts, and ocean views.",
+      "latitude": 6.030704586011461,
+      "longitude": 80.21503142974515
+    },
+    {
+      "id": "temple-tooth-kandy",
+      "name": "Temple of the Sacred Tooth Relic",
+      "category": "Historical",
+      "image": "images/temple_tooth.png",
+      "description": "Buddhist temple in Kandy housing the relic of the tooth of the Buddha — centre of the Esala Perahera festival.",
+      "latitude": 7.293789900298393,
+      "longitude": 80.64130354290053
+    },
+    {
+      "id": "yala-national-park",
+      "name": "Yala National Park",
+      "category": "Nature",
+      "image": "images/yala.png",
+      "description": "Premier wildlife sanctuary in the southeast, known for leopards, elephants, and diverse birdlife across scrub jungle.",
+      "latitude": 6.464174500380636,
+      "longitude": 81.47182032735823
+    },
+    {
+      "id": "heritance-kandalama",
+      "name": "Heritance Kandalama",
+      "category": "Hotels",
+      "image": "images/kandalama.png",
+      "description": "Geoffrey Bawa–designed eco-luxury resort built into the rock face overlooking the Kandalama reservoir near Dambulla.",
+      "latitude": 7.871419350881505,
+      "longitude": 80.70803070125915
+    }
+  ]
+}
