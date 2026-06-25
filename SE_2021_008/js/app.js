@@ -69,6 +69,18 @@ function initApp() {
   initLocationSimulator();
   updateFavoritesBadge();
 
+  // Listen for browser back/forward navigation
+  window.addEventListener('popstate', (event) => {
+    const viewId = event.state?.viewId || 'home';
+    navigateToView(viewId, false);
+  });
+
+  // Handle initial page load routing
+  const initialView = window.location.hash.replace('#', '') || 'home';
+  const validViews = ['home', 'favorites', 'about'];
+  const viewToLoad = validViews.includes(initialView) ? initialView : 'home';
+  navigateToView(viewToLoad, 'replace');
+
   loadAttractions();
 }
 
@@ -119,7 +131,7 @@ function initBottomNavigation() {
   });
 }
 
-function navigateToView(viewId) {
+function navigateToView(viewId, updatePushState = true) {
   state.activeView = viewId;
   // Hide/shoe HTML view
   Object.entries(dom.views).forEach(([key, section]) => {
@@ -141,6 +153,13 @@ function navigateToView(viewId) {
 
   if (viewId === 'favorites') {
     renderFavoritesGrid();
+  }
+
+  // Update history state to support browser navigation (back/forward)
+  if (updatePushState === true) {
+    history.pushState({ viewId }, '', `#${viewId}`);
+  } else if (updatePushState === 'replace') {
+    history.replaceState({ viewId }, '', `#${viewId}`);
   }
 }
 
