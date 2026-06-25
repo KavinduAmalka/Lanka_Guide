@@ -165,7 +165,7 @@ ul {
   gap: var(--space-md);
 }
 
-.app-header__brand > div {
+.app-header__brand>div {
   text-align: left;
 }
 
@@ -220,6 +220,7 @@ ul {
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -321,8 +322,17 @@ ul {
 }
 
 @keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.3); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.3);
+  }
 }
 
 .location-status__icon {
@@ -499,8 +509,13 @@ ul {
 }
 
 @keyframes skeleton-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .error-banner {
@@ -575,18 +590,36 @@ ul {
   animation: card-enter var(--transition-smooth) backwards;
 }
 
-.attraction-card:nth-child(1) { animation-delay: 0ms; }
-.attraction-card:nth-child(2) { animation-delay: 50ms; }
-.attraction-card:nth-child(3) { animation-delay: 100ms; }
-.attraction-card:nth-child(4) { animation-delay: 150ms; }
-.attraction-card:nth-child(5) { animation-delay: 200ms; }
-.attraction-card:nth-child(6) { animation-delay: 250ms; }
+.attraction-card:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.attraction-card:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.attraction-card:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.attraction-card:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.attraction-card:nth-child(5) {
+  animation-delay: 200ms;
+}
+
+.attraction-card:nth-child(6) {
+  animation-delay: 250ms;
+}
 
 @keyframes card-enter {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1106,6 +1139,7 @@ ul {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1254,6 +1288,7 @@ ul {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1268,8 +1303,15 @@ ul {
 }
 
 @keyframes distance-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1341,6 +1383,7 @@ ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
